@@ -27,6 +27,14 @@ jobs:
       - name: Build web app (Vite)
         run: npm run build
 
+      - name: Create and push version tag
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "Versao: v$VERSION"
+          git tag "v$VERSION" || echo "tag ja existe"
+          git push origin "v$VERSION" || echo "push da tag pulado"
+
       - name: Build and publish Windows installer
         run: npx electron-builder --win --x64 --publish always
         env:
