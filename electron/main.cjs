@@ -75,6 +75,9 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.cjs'),
+      // Carrega os módulos JS locais (dist via file://). Sem isto o Chromium
+      // bloqueia os módulos por CORS de origem file:// e a tela fica branca.
+      webSecurity: false,
     },
   });
 
