@@ -357,7 +357,7 @@ export default function DashboardLayout() {
         <div className="flex items-center justify-between h-16 px-6 border-b border-sidebar-border">
           <div className="flex items-center gap-2">
             <span className="text-lg font-bold text-sidebar-primary font-['Space_Grotesk']">PDVTOTAL</span>
-            <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-sidebar-accent text-sidebar-primary border border-sidebar-border">v1.3.10</span>
+            <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-sidebar-accent text-sidebar-primary border border-sidebar-border">{`v${__APP_VERSION__}`}</span>
           </div>
           <button className="lg:hidden text-sidebar-foreground" onClick={() => setSidebarOpen(false)}>
             <X className="h-5 w-5" />
