@@ -795,7 +795,8 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
         .select(`
           id, total, discount, payment_method, status, notes, created_at,
           sale_items (
-            id, product_id, quantity, unit_price, subtotal
+            id, product_id, quantity, unit_price, subtotal,
+            products ( name )
           )
         `)
         .eq("store_id", storeId)
@@ -2563,6 +2564,20 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
                             </span>
                           )}
                         </div>
+
+                        {itemsCount > 0 && (
+                          <div className="mt-1 flex flex-wrap gap-1.5">
+                            {sale.sale_items.map((item: any) => (
+                              <span
+                                key={item.id}
+                                className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs"
+                              >
+                                <span className="font-semibold">{item.quantity}x</span>
+                                <span>{item.products?.name ?? "Produto removido"}</span>
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
