@@ -27,7 +27,7 @@
       }
     ],
     "directories": {
-      "output": "C:/Users/tidio/pdv-installer"
+      "output": "release"
     },
     "files": [
       "dist/**/*",
