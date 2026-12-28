@@ -23,7 +23,7 @@ import {
   Plus, Pencil, Trash2, Search, Package, Settings2,
   Tag, DollarSign, Boxes, ScanBarcode, List,
   CirclePlus, GripVertical, CheckCircle, ImageIcon, Link,
-  CheckCircle2, Clock, Copy,
+  CheckCircle2, Clock, Copy, Tags,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -31,6 +31,7 @@ import { cn } from "@/lib/utils";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
 
 import { db } from "@/lib/db";
+import EtiquetasModal from "@/components/EtiquetasModal";
 
 type Product = Tables<"products">;
 
@@ -58,6 +59,7 @@ export default function Products() {
   const queryClient = useQueryClient();
 
   const [search, setSearch] = useState("");
+  const [etiquetasOpen, setEtiquetasOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
@@ -440,8 +442,15 @@ export default function Products() {
                 : `${products.length} produtos cadastrados`}
           </p>
         </div>
-        <Button onClick={openNew}><Plus className="h-4 w-4 mr-2" /> Novo Produto</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => setEtiquetasOpen(true)}>
+            <Tags className="h-4 w-4 mr-2" /> Etiquetas
+          </Button>
+          <Button onClick={openNew}><Plus className="h-4 w-4 mr-2" /> Novo Produto</Button>
+        </div>
       </div>
+
+      <EtiquetasModal open={etiquetasOpen} onOpenChange={setEtiquetasOpen} products={products} />
 
       {/* ── Search ─────────────────────────────────────────────────────── */}
       <div className="relative max-w-sm">
