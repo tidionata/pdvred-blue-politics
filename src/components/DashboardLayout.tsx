@@ -8,7 +8,7 @@ import {
   LayoutDashboard, ShoppingCart, Package, TrendingUp,
   BarChart3, Settings, LogOut, Menu, X, ShoppingBag, FileText, Users,
   Lock, ShieldAlert, Download, Sparkles, RefreshCw, CheckCircle2,
-  Maximize2, Minimize2, QrCode
+  Maximize2, Minimize2, QrCode, Wallet
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -203,6 +203,7 @@ export default function DashboardLayout() {
     { to: "/dashboard/products", icon: Package,         label: "Produtos",    visKey: null,                   tabKey: "products" },
     { to: "/dashboard/stock",    icon: TrendingUp,      label: "Estoque",     visKey: "nav_show_estoque",     tabKey: "stock" },
     { to: "/dashboard/reports",  icon: BarChart3,       label: "Relatórios",  visKey: "nav_show_relatorios",  tabKey: "reports" },
+    { to: "/dashboard/financeiro", icon: Wallet,        label: "Financeiro",  visKey: null,                   tabKey: "financeiro" },
     ...(storeConfig?.config_orcamento ? [{ to: "/dashboard/orcamentos", icon: FileText, label: "Orçamentos", visKey: null, tabKey: "orcamentos" }] : []),
     { to: "/dashboard/settings", icon: Settings,        label: "Configurações", visKey: null,                 tabKey: "settings" },
   ].filter((item) => {

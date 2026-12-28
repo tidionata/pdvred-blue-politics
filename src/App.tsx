@@ -21,6 +21,7 @@ const Reports      = lazy(() => import("./pages/Reports"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const Pedidos      = lazy(() => import("./pages/Pedidos"));
 const Clientes     = lazy(() => import("./pages/Clientes"));
+const Financeiro   = lazy(() => import("./pages/Financeiro"));
 const PDVPublico   = lazy(() => import("./pages/PDVPublico"));
 const Cardapio     = lazy(() => import("./pages/Cardapio"));
 const PedidoStatus = lazy(() => import("./pages/PedidoStatus"));
@@ -89,6 +90,7 @@ const App = () => (
               <Route path="settings" element={<SettingsPage />} />
               <Route path="pedidos"  element={<Pedidos />} />
               <Route path="clientes" element={<Clientes />} />
+              <Route path="financeiro" element={<Financeiro />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />
