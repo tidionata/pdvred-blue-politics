@@ -17,6 +17,8 @@ import { SyncIndicator } from "@/components/SyncIndicator";
 import { syncEngine } from "@/lib/syncEngine";
 import { isElectron, toggleFullscreen } from "@/lib/electronPrinting";
 import { SubscriptionPlansModal } from "@/components/SubscriptionPlansModal";
+import { NovidadesModal } from "@/components/NovidadesModal";
+import { AvisoAnoNovo } from "@/components/AvisoAnoNovo";
 
 export default function DashboardLayout() {
   const { signOut, user } = useAuth();
@@ -402,6 +404,15 @@ export default function DashboardLayout() {
 
           <div className="mt-2 pt-2 border-t border-sidebar-border/40 space-y-1">
             <button
+              onClick={() => window.dispatchEvent(new Event("open-novidades"))}
+              className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              title="Ver o que mudou no sistema"
+            >
+              <Sparkles className="h-5 w-5 text-blue-400" />
+              Novidades
+            </button>
+
+            <button
               onClick={handleSwitchProfile}
               className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-xs font-medium transition-colors text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
               title="Trocar entre Dono e Funcionário"
@@ -420,6 +431,12 @@ export default function DashboardLayout() {
           </div>
         </nav>
       </aside>
+
+      {/* Aviso de Ano Novo + reajuste — aparece toda vez que abrir, por 7 dias */}
+      <AvisoAnoNovo />
+
+      {/* Caixa de Novidades — abre sozinha quando há atualização nova */}
+      <NovidadesModal />
 
       {passwordModalOpen && (
         <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
