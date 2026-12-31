@@ -2468,7 +2468,7 @@ export default function SettingsPage() {
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
-                      checked={localStorage.getItem("lock_edit_price") === "true"}
+                      checked={localStorage.getItem("lock_edit_price") !== "false"}
                       onChange={(e) => {
                         localStorage.setItem("lock_edit_price", e.target.checked ? "true" : "false");
                         toast.success(
@@ -2483,7 +2483,7 @@ export default function SettingsPage() {
                     <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
                   </label>
                   <span className="text-xs font-bold text-slate-700">
-                    {localStorage.getItem("lock_edit_price") === "true" ? "Bloqueado" : "Liberado"}
+                    {localStorage.getItem("lock_edit_price") !== "false" ? "Bloqueado" : "Liberado"}
                   </span>
                 </div>
               </div>

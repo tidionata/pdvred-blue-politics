@@ -732,7 +732,8 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
   // Controle de permissão: editar o preço da peça no carrinho.
   // Quando o dono liga "lock_edit_price" nas Configurações, só o dono (não o funcionário) pode alterar o preço.
   const isFuncionario = sessionStorage.getItem("pdv_user_role") === "funcionario";
-  const lockPriceEdit = localStorage.getItem("lock_edit_price") === "true";
+  // Padrão: BLOQUEADO. Só fica liberado se o dono desativar explicitamente ("false").
+  const lockPriceEdit = localStorage.getItem("lock_edit_price") !== "false";
   const canEditItemPrice = !(lockPriceEdit && isFuncionario);
 
 
