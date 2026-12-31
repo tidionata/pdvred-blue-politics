@@ -2442,6 +2442,54 @@ export default function SettingsPage() {
             </CardContent>
           </Card>
 
+          {/* Card: Bloqueio de Edição de Preço no PDV */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Lock className="h-5 w-5 text-amber-500" />
+                Edição de Preço na Venda (PDV)
+              </CardTitle>
+              <p className="text-xs text-muted-foreground">
+                Controle se o funcionário pode alterar o valor da peça direto no carrinho do PDV. Quando bloqueado, apenas o dono (perfil Dono) consegue mudar o preço.
+              </p>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-xl bg-slate-50 border">
+                <div>
+                  <p className="font-semibold text-sm flex items-center gap-2 text-slate-900">
+                    Bloquear alteração de preço para funcionários
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Quando ativado, o campo "Preço Un." fica travado para o operador — só o dono pode mudar o valor da peça na venda.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 shrink-0">
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={localStorage.getItem("lock_edit_price") === "true"}
+                      onChange={(e) => {
+                        localStorage.setItem("lock_edit_price", e.target.checked ? "true" : "false");
+                        toast.success(
+                          e.target.checked
+                            ? "🔒 Edição de preço agora é só do dono!"
+                            : "🔓 Funcionários podem editar o preço novamente."
+                        );
+                        setActiveTab("seguranca");
+                      }}
+                      className="sr-only peer"
+                    />
+                    <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                  </label>
+                  <span className="text-xs font-bold text-slate-700">
+                    {localStorage.getItem("lock_edit_price") === "true" ? "Bloqueado" : "Liberado"}
+                  </span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Card: Fechamento de Caixa sem Senha */}
           <Card>
             <CardHeader>

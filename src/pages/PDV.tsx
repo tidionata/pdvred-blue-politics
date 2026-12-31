@@ -729,6 +729,12 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
   const isValidUUID = (s?: string) =>
     !!s && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
 
+  // Controle de permissão: editar o preço da peça no carrinho.
+  // Quando o dono liga "lock_edit_price" nas Configurações, só o dono (não o funcionário) pode alterar o preço.
+  const isFuncionario = sessionStorage.getItem("pdv_user_role") === "funcionario";
+  const lockPriceEdit = localStorage.getItem("lock_edit_price") === "true";
+  const canEditItemPrice = !(lockPriceEdit && isFuncionario);
+
 
   // Store info
   const { data: store } = useQuery({
@@ -1013,6 +1019,11 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
   const removeFromCart = (cartItemId: string) => setCart((prev) => prev.filter((i) => i.cartItemId !== cartItemId));
 
   const updateItemPrice = (cartItemId: string, newPrice: number) => {
+    // Bloqueio: se a edição de preço estiver travada para funcionários, ignora a alteração.
+    if (!canEditItemPrice) {
+      toast.error("Alteração de preço bloqueada. Apenas o dono pode mudar o valor da peça.");
+      return;
+    }
     setCart((prev) => prev.map((i) => (i.cartItemId === cartItemId ? { ...i, unitPrice: newPrice } : i)));
   };
 
@@ -2286,11 +2297,17 @@ export default function PDV({ isDeliveryMode = false }: { isDeliveryMode?: boole
                   {/* Linha inferior: Preço, Quantidade e Total */}
                   <div className="flex items-end justify-between gap-2 pt-2 border-t border-border/50">
                     <div className="flex flex-col gap-1.5 w-28">
-                      <Label className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">Preço Un. (R$)</Label>
-                      <Input 
-                        type="number" 
-                        className="h-9 font-medium" 
+                      <Label className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider flex items-center gap-1">
+                        Preço Un. (R$)
+                        {!canEditItemPrice && <Lock className="h-3 w-3 text-amber-500" />}
+                      </Label>
+                      <Input
+                        type="number"
+                        className="h-9 font-medium disabled:opacity-70 disabled:cursor-not-allowed"
                         value={item.unitPrice === 0 ? '' : item.unitPrice}
+                        disabled={!canEditItemPrice}
+                        readOnly={!canEditItemPrice}
+                        title={!canEditItemPrice ? "Apenas o dono pode alterar o valor da peça" : undefined}
                         onChange={(e) => updateItemPrice(item.cartItemId, parseFloat(e.target.value) || 0)}
                       />
                     </div>
